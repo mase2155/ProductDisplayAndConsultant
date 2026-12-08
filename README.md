@@ -1,6 +1,6 @@
 # Website mua bán và giới thiệu nội thất Hoàng Hoan
 
-**Tác giả:** Lê Đình Hùng — Group1_VHVL_K64_UTC  
+**Tác giả:** Lê Đình Hùng — CNTT_K64_UTC  
 
 **Repository:** [ProductDisplayAndConsultant](https://github.com/mase2155/ProductDisplayAndConsultant)  
 
@@ -166,7 +166,7 @@ Mở trình duyệt theo URL trong console (`https://localhost:xxx`)
 **Lê Đình Hùng** — Group1_VHVL_K64_UTC
 
 Thông tin cá nhân để liên hệ chính chủ có đặt ở Profile của chủ sở hữu  
-Dự án nhóm: Website nội thất **Hoàng Hoan** — UTC, K64 VHVL 
+Dự án : Website bán hàng nội thất **Hoàng Hoan** — UTC CNTT K64 VHVL 
 
 Vui lòng không sao chép , chỉnh sửa mà không có sự đồng ý của chủ sở hữu --- Project chỉ nhằm phục vụ mục đích học tập và làm demo sản phẩm 
 

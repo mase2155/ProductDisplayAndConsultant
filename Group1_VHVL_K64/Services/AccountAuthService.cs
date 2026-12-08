@@ -47,6 +47,8 @@ namespace Group1_VHVL_K64.Services
                     return Fail("Email hoặc mật khẩu không đúng.");
                 }
 
+                await UpgradeLegacyPasswordIfNeededAsync(admin, trimmedPassword);
+
                 ClaimsPrincipal principal = BuildPrincipal(
                     userId: admin.Id,
                     fullName: admin.Fullname,
@@ -67,6 +69,8 @@ namespace Group1_VHVL_K64.Services
                 {
                     return Fail("Email hoặc mật khẩu không đúng.");
                 }
+
+                await UpgradeLegacyPasswordIfNeededAsync(customer, trimmedPassword);
 
                 ClaimsPrincipal principal = BuildPrincipal(
                     userId: customer.Id,
@@ -126,7 +130,7 @@ namespace Group1_VHVL_K64.Services
             {
                 Email = trimmedEmail,
                 Fullname = trimmedFullName,
-                PlainPassword = password,
+                PlainPassword = string.Empty,
                 PasswordHash = passwordHash,
                 Phone = null,
                 ShippingAddress = null
@@ -203,7 +207,52 @@ namespace Group1_VHVL_K64.Services
                 }
             }
 
+            if (string.IsNullOrEmpty(plainPassword))
+            {
+                return false;
+            }
+
             return string.Equals(inputPassword, plainPassword, StringComparison.Ordinal);
+        }
+
+        private async Task UpgradeLegacyPasswordIfNeededAsync(Admin admin, string rawPassword)
+        {
+            bool needsHash = string.IsNullOrWhiteSpace(admin.PasswordHash)
+                || !admin.PasswordHash.StartsWith("AQAAAA", StringComparison.Ordinal);
+
+            if (!needsHash && string.IsNullOrEmpty(admin.PlainPassword))
+            {
+                return;
+            }
+
+            if (needsHash)
+            {
+                PasswordHasher<string> hasher = new PasswordHasher<string>();
+                admin.PasswordHash = hasher.HashPassword(null!, rawPassword);
+            }
+
+            admin.PlainPassword = string.Empty;
+            await _context.SaveChangesAsync();
+        }
+
+        private async Task UpgradeLegacyPasswordIfNeededAsync(Customer customer, string rawPassword)
+        {
+            bool needsHash = string.IsNullOrWhiteSpace(customer.PasswordHash)
+                || !customer.PasswordHash.StartsWith("AQAAAA", StringComparison.Ordinal);
+
+            if (!needsHash && string.IsNullOrEmpty(customer.PlainPassword))
+            {
+                return;
+            }
+
+            if (needsHash)
+            {
+                PasswordHasher<string> hasher = new PasswordHasher<string>();
+                customer.PasswordHash = hasher.HashPassword(null!, rawPassword);
+            }
+
+            customer.PlainPassword = string.Empty;
+            await _context.SaveChangesAsync();
         }
 
         private static ClaimsPrincipal BuildPrincipal(

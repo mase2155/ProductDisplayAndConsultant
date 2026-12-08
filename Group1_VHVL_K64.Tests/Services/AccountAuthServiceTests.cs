@@ -91,4 +91,29 @@ public class AccountAuthServiceTests
 
         Assert.False(registerResult.Success);
     }
+
+    [Fact]
+    public async Task RegisterCustomerAsync_WhenValid_ThenStoresHashAndClearsPlainPassword()
+    {
+        string databaseName = TestDbContextFactory.CreateUniqueDatabaseName();
+        await using HoangHoanFurnitureContext context = TestDbContextFactory.Create(databaseName);
+
+        AccountAuthService accountAuthService = new AccountAuthService(context);
+        string email = "newuser@test.com";
+
+        CustomerRegistrationResult registerResult = await accountAuthService.RegisterCustomerAsync(
+            email,
+            "Nguyen Van Moi",
+            SampleTestData.StrongPassword);
+
+        Assert.True(registerResult.Success);
+
+        Customer? saved = context.Customers.SingleOrDefault(c => c.Email == email);
+        Assert.NotNull(saved);
+        Assert.Equal(string.Empty, saved.PlainPassword);
+        Assert.False(string.IsNullOrWhiteSpace(saved.PasswordHash));
+
+        AccountAuthResult loginResult = await accountAuthService.LoginAsync(email, SampleTestData.StrongPassword);
+        Assert.True(loginResult.Success);
+    }
 }

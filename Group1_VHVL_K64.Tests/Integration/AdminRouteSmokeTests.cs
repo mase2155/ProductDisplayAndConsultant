@@ -23,6 +23,7 @@ public class AdminRouteSmokeTests : IClassFixture<CustomWebApplicationFactory>
     [InlineData("/Admins/Dashboard")]
     [InlineData("/Admins/Products")]
     [InlineData("/Admins/Orders")]
+    [InlineData("/Admins/CustomerInquiries")]
     [InlineData("/Admins/Reports")]
     public async Task GetAdminPage_WhenNotLoggedIn_ThenRedirectsToLogin(string url)
     {

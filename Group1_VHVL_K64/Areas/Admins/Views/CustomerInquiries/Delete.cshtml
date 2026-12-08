@@ -1,0 +1,31 @@
+@model CustomerInquiry
+@{
+    ViewData["Title"] = "Xóa thông tin liên hệ";
+}
+
+<div class="card card-danger">
+    <div class="card-header">
+        <h3 class="card-title">Xác nhận xóa thông tin liên hệ</h3>
+    </div>
+    <div class="card-body">
+        <p>Bạn có chắc muốn xóa thông tin liên hệ <strong>#@Model.Id</strong> của <strong>@Model.FullName</strong>?</p>
+        <dl class="row mb-0">
+            <dt class="col-sm-3">Email</dt>
+            <dd class="col-sm-9">@Model.Email</dd>
+            <dt class="col-sm-3">Số điện thoại</dt>
+            <dd class="col-sm-9">@Model.Phone</dd>
+            <dt class="col-sm-3">Ngày gửi</dt>
+            <dd class="col-sm-9">@(Model.CreatedAt.HasValue ? Model.CreatedAt.Value.ToString("dd/MM/yyyy HH:mm") : "—")</dd>
+            <dt class="col-sm-3">Nội dung</dt>
+            <dd class="col-sm-9" style="white-space: pre-wrap;">@Model.Content</dd>
+        </dl>
+    </div>
+    <div class="card-footer">
+        <form asp-action="Delete" method="post" class="d-inline">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="id" value="@Model.Id" />
+            <button type="submit" class="btn btn-danger">Xóa</button>
+        </form>
+        <a asp-action="Index" class="btn btn-default">Quay lại danh sách</a>
+    </div>
+</div>

@@ -1,6 +1,8 @@
 using Group1_VHVL_K64.Models.DBModel;
 using Group1_VHVL_K64.Services;
 using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.DataProtection;
+using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.EntityFrameworkCore;
 
 namespace Group1_VHVL_K64
@@ -16,6 +18,22 @@ namespace Group1_VHVL_K64
             builder.Services.AddDbContext<HoangHoanFurnitureContext>(options =>
                 options.UseSqlServer(connectionString));
 
+            string? dataProtectionKeysPath = builder.Configuration["DATA_PROTECTION_KEYS_PATH"];
+            if (!string.IsNullOrWhiteSpace(dataProtectionKeysPath))
+            {
+                Directory.CreateDirectory(dataProtectionKeysPath);
+                builder.Services.AddDataProtection()
+                    .PersistKeysToFileSystem(new DirectoryInfo(dataProtectionKeysPath))
+                    .SetApplicationName("HoangHoanFurniture");
+            }
+
+            builder.Services.Configure<ForwardedHeadersOptions>(options =>
+            {
+                options.ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto;
+                options.KnownNetworks.Clear();
+                options.KnownProxies.Clear();
+            });
+
             builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
                 .AddCookie(options =>
                 {
@@ -23,6 +41,9 @@ namespace Group1_VHVL_K64
                     options.AccessDeniedPath = "/Account/AccessDenied";
                     options.ExpireTimeSpan = TimeSpan.FromHours(8);
                     options.SlidingExpiration = true;
+                    options.Cookie.HttpOnly = true;
+                    options.Cookie.SameSite = SameSiteMode.Lax;
+                    options.Cookie.SecurePolicy = CookieSecurePolicy.SameAsRequest;
                 });
 
             builder.Services.AddAuthorization();
@@ -41,9 +62,13 @@ namespace Group1_VHVL_K64
                 options.IdleTimeout = TimeSpan.FromMinutes(30);
                 options.Cookie.HttpOnly = true;
                 options.Cookie.IsEssential = true;
+                options.Cookie.SameSite = SameSiteMode.Lax;
+                options.Cookie.SecurePolicy = CookieSecurePolicy.SameAsRequest;
             });
 
             var app = builder.Build();
+
+            app.UseForwardedHeaders();
 
             if (!app.Environment.IsDevelopment())
             {
@@ -51,7 +76,16 @@ namespace Group1_VHVL_K64
                 app.UseHsts();
             }
 
-            app.UseHttpsRedirection();
+            bool disableHttpsRedirection = string.Equals(
+                builder.Configuration["ASPNETCORE_DISABLE_HTTPS_REDIRECTION"],
+                "true",
+                StringComparison.OrdinalIgnoreCase);
+
+            if (!disableHttpsRedirection)
+            {
+                app.UseHttpsRedirection();
+            }
+
             app.UseStaticFiles();
 
             app.UseRouting();
@@ -60,6 +94,8 @@ namespace Group1_VHVL_K64
 
             app.UseAuthentication();
             app.UseAuthorization();
+
+            app.MapGet("/health", () => Results.Ok(new { status = "Healthy" }));
 
             app.MapControllerRoute(
                 name: "areas",

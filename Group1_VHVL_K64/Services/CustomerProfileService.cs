@@ -132,7 +132,7 @@ namespace Group1_VHVL_K64.Services
             }
 
             PasswordHasher<string> hasher = new PasswordHasher<string>();
-            customer.PlainPassword = model.NewPassword;
+            customer.PlainPassword = string.Empty;
             customer.PasswordHash = hasher.HashPassword(null!, model.NewPassword);
 
             await _context.SaveChangesAsync();

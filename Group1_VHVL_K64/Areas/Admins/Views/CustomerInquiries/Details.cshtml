@@ -1,0 +1,44 @@
+@model CustomerInquiry
+@{
+    ViewData["Title"] = "Chi tiết liên hệ";
+}
+
+<div class="card">
+    <div class="card-header">
+        <h3 class="card-title">Liên hệ #@Model.Id — @Model.FullName</h3>
+        <div class="card-tools">
+            <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning btn-sm">
+                <i class="fas fa-edit"></i> Sửa
+            </a>
+            <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-danger btn-sm">
+                <i class="fas fa-trash"></i> Xóa
+            </a>
+            <a asp-action="Index" class="btn btn-default btn-sm">Quay lại</a>
+        </div>
+    </div>
+    <div class="card-body">
+        <dl class="row">
+            <dt class="col-sm-3">Mã liên hệ</dt>
+            <dd class="col-sm-9">#@Model.Id</dd>
+
+            <dt class="col-sm-3">Họ và tên</dt>
+            <dd class="col-sm-9">@Model.FullName</dd>
+
+            <dt class="col-sm-3">Email</dt>
+            <dd class="col-sm-9">
+                <a href="mailto:@Model.Email">@Model.Email</a>
+            </dd>
+
+            <dt class="col-sm-3">Số điện thoại</dt>
+            <dd class="col-sm-9">
+                <a href="tel:@Model.Phone">@Model.Phone</a>
+            </dd>
+
+            <dt class="col-sm-3">Thời gian gửi</dt>
+            <dd class="col-sm-9">@(Model.CreatedAt.HasValue ? Model.CreatedAt.Value.ToString("dd/MM/yyyy HH:mm:ss") : "—")</dd>
+
+            <dt class="col-sm-3">Nội dung liên hệ</dt>
+            <dd class="col-sm-9" style="white-space: pre-wrap;">@Model.Content</dd>
+        </dl>
+    </div>
+</div>

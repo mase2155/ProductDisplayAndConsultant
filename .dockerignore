@@ -1,0 +1,17 @@
+**/.git
+**/.github
+**/.vs
+**/.vscode
+**/.cursor
+**/bin
+**/obj
+**/publish
+**/TestResults
+Group1_VHVL_K64.Tests
+*.docx
+*.log
+*.user
+*.suo
+.env
+.env.*
+!.env.example

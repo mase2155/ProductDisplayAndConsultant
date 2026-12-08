@@ -21,6 +21,7 @@ bld/
 
 # Thư mục publish khi deploy
 publish/
+database-export/
 *.pubxml.user
 
 # Kết quả chạy test
@@ -66,5 +67,6 @@ Desktop.ini
 *.env
 .env
 .env.*
+!.env.example
 secrets.json
 appsettings.*.local.json

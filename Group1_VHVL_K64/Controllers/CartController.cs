@@ -1,4 +1,4 @@
-﻿using Group1_VHVL_K64.Constants;
+using Group1_VHVL_K64.Constants;
 using Group1_VHVL_K64.Helpers;
 using Group1_VHVL_K64.Models;
 using Group1_VHVL_K64.Models.DBModel;
@@ -154,7 +154,6 @@ namespace Group1_VHVL_K64.Controllers
                 return RedirectToAction(nameof(Index));
             }
 
-            TempData["SuccessMessage"] = result.Message;
             return RedirectToAction(nameof(CheckoutSuccess), new { id = result.OrderId });
         }
 

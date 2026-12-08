@@ -1,0 +1,84 @@
+@model IEnumerable<CustomerInquiry>
+@{
+    ViewData["Title"] = "Quản lý liên hệ khách hàng";
+    string? searchKeyword = ViewData["SearchKeyword"] as string;
+}
+
+<div class="card">
+    <div class="card-header">
+        <h3 class="card-title">Danh sách thông tin liên hệ</h3>
+        <div class="card-tools">
+            <a asp-action="Create" class="btn btn-primary btn-sm">
+                <i class="fas fa-plus"></i> Thêm liên hệ
+            </a>
+        </div>
+    </div>
+    <div class="card-body pb-0">
+        <form asp-action="Index" method="get" class="form-inline mb-3">
+            <label class="mr-2 mb-2 mb-md-0" for="search">Tìm kiếm</label>
+            <input type="text"
+                   name="search"
+                   id="search"
+                   value="@searchKeyword"
+                   class="form-control form-control-sm mr-2 mb-2 mb-md-0"
+                   style="min-width: 260px;"
+                   placeholder="Tên, email, SĐT hoặc nội dung..." />
+            <button type="submit" class="btn btn-sm btn-primary mr-2 mb-2 mb-md-0">
+                <i class="fas fa-search"></i> Tìm
+            </button>
+            @if (!string.IsNullOrWhiteSpace(searchKeyword))
+            {
+                <a asp-action="Index" class="btn btn-sm btn-default mb-2 mb-md-0">Xóa bộ lọc</a>
+            }
+        </form>
+    </div>
+    <div class="card-body table-responsive p-0 pt-0">
+        <table class="table table-hover text-nowrap">
+            <thead>
+                <tr>
+                    <th>Mã</th>
+                    <th>Họ và tên</th>
+                    <th>Email</th>
+                    <th>Số điện thoại</th>
+                    <th>Nội dung</th>
+                    <th>Ngày gửi</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (!Model.Any())
+                {
+                    <tr>
+                        <td colspan="7" class="text-center text-muted">Chưa có thông tin liên hệ nào.</td>
+                    </tr>
+                }
+                @foreach (var item in Model)
+                {
+                    string previewContent = item.Content.Length > 60
+                        ? item.Content.Substring(0, 60) + "..."
+                        : item.Content;
+
+                    <tr>
+                        <td>#@item.Id</td>
+                        <td>@item.FullName</td>
+                        <td>@item.Email</td>
+                        <td>@item.Phone</td>
+                        <td style="max-width: 300px; white-space: normal;">@previewContent</td>
+                        <td>@(item.CreatedAt.HasValue ? item.CreatedAt.Value.ToString("dd/MM/yyyy HH:mm") : "—")</td>
+                        <td class="text-right">
+                            <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-xs btn-default" title="Chi tiết">
+                                <i class="fas fa-eye"></i>
+                            </a>
+                            <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-xs btn-warning" title="Sửa">
+                                <i class="fas fa-edit"></i>
+                            </a>
+                            <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-xs btn-danger" title="Xóa">
+                                <i class="fas fa-trash"></i>
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

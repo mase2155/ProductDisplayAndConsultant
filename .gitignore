@@ -22,7 +22,22 @@ bld/
 # Thư mục publish khi deploy
 publish/
 database-export/
+PublishProfiles/
+*.pubxml
 *.pubxml.user
+
+# Tài liệu Word & file cấu hình deploy nội bộ (không đưa lên GitHub portfolio)
+*.docx
+Dockerfile
+.dockerignore
+docker-compose.yml
+DEPLOY.md
+.env.example
+
+# File cấu hình dependency local của Visual Studio
+serviceDependencies.json
+serviceDependencies.*.json
+serviceDependencies.*.user
 
 # Kết quả chạy test
 [Tt]est[Rr]esult*/
@@ -67,6 +82,5 @@ Desktop.ini
 *.env
 .env
 .env.*
-!.env.example
 secrets.json
 appsettings.*.local.json

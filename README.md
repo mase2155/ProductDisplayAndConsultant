@@ -4,6 +4,8 @@
 
 **Repository:** [ProductDisplayAndConsultant](https://github.com/mase2155/ProductDisplayAndConsultant)  
 **Nhánh phát triển chính (tham khảo):** `dev.hung-ver1`
+**Truy cập ở tên miền :** hungmase.site || https://hungase2155-001-site1.itempurl.com/ ( nếu link chính có lỗi )
+
 
 ---
 
